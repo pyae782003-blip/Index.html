@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Unit Converter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      max-width: 400px;
+      margin: auto;
+      background-color: #f9f9f9;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    select, input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    .result {
+      font-size: 18px;
+      color: #007BFF;
+      text-align: center;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Unit Converter</h1>
+
+  <input type="number" id="inputValue" placeholder="Enter value">
+
+  <select id="fromUnit">
+    <option value="meter">Meter</option>
+    <option value="kilometer">Kilometer</option>
+    <option value="foot">Foot</option>
+    <option value="mile">Mile</option>
+  </select>
+
+  <select id="toUnit">
+    <option value="meter">Meter</option>
+    <option value="kilometer">Kilometer</option>
+    <option value="foot">Foot</option>
+    <option value="mile">Mile</option>
+  </select>
+
+  <button onclick="convertUnit()">Convert</button>
+
+  <div class="result" id="result"></div>
+
+  <script>
+    const conversionRates = {
+      meter: 1,
+      kilometer: 0.001,
+      foot: 3.28084,
+      mile: 0.000621371
+    };
+
+    function convertUnit() {
+      const inputValue = parseFloat(document.getElementById('inputValue').value);
+      const fromUnit = document.getElementById('fromUnit').value;
+      const toUnit = document.getElementById('toUnit').value;
+
+      if (isNaN(inputValue)) {
+        document.getElementById('result').textContent = "Please enter a valid number.";
+        return;
+      }
+
+      // Convert input to meters first
+      const valueInMeters = inputValue / conversionRates[fromUnit];
+
+      // Convert meters to target unit
+      const convertedValue = valueInMeters * conversionRates[toUnit];
+
+      document.getElementById('result').textContent = `${inputValue} ${fromUnit} = ${convertedValue.toFixed(4)} ${toUnit}`;
+    }
+  </script>
+
+</body>
+</html>
